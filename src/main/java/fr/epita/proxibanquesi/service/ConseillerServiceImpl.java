@@ -8,6 +8,8 @@ import fr.epita.proxibanquesi.repository.ConseillerRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ConseillerServiceImpl implements ConseillerService
@@ -22,4 +24,11 @@ public class ConseillerServiceImpl implements ConseillerService
         Conseiller saved = conseillerRepository.save(entity);
         return mapper.toDto(saved);
     }
+
+    @Override
+    public List<ConseillerDto> allConseillers()
+    {
+        return conseillerRepository.findAll().stream().map(mapper::toDto).toList();
+    }
+
 }
