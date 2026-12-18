@@ -13,5 +13,6 @@ public record ClientCreateDto(
         String postcode,
         String city,
         String phone_number,
-        Date deleted_at
+        Date deleted_at,
+        Long id_conseiller
 ) {}

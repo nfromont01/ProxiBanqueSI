@@ -1,7 +1,6 @@
 package fr.epita.proxibanquesi.mapper;
 
 import fr.epita.proxibanquesi.dto.client.ClientCreateDto;
-import fr.epita.proxibanquesi.dto.client.ClientDeleteDto;
 import fr.epita.proxibanquesi.dto.client.ClientDto;
 import fr.epita.proxibanquesi.dto.client.ClientUpdateDto;
 import fr.epita.proxibanquesi.entity.Client;
@@ -21,6 +20,5 @@ public interface ClientMapper {
     void updateEntity(@MappingTarget Client entity, ClientUpdateDto dto);
 
     @BeanMapping(ignoreByDefault = true)
-    @Mapping(target = "deleted_at", source = "deleted_at")
-    void deleteEntity(@MappingTarget Client entity, ClientDeleteDto dto);
+    void deleteEntity(@MappingTarget Client entity, Long id);
 }

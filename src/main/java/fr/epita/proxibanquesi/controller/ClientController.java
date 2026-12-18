@@ -1,7 +1,6 @@
 package fr.epita.proxibanquesi.controller;
 
 import fr.epita.proxibanquesi.dto.client.ClientCreateDto;
-import fr.epita.proxibanquesi.dto.client.ClientDeleteDto;
 import fr.epita.proxibanquesi.dto.client.ClientDto;
 import fr.epita.proxibanquesi.dto.client.ClientUpdateDto;
 import fr.epita.proxibanquesi.service.ClientService;
@@ -11,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("clients")
@@ -21,7 +19,7 @@ public class ClientController {
 
     @PostMapping
     ClientDto create(@RequestBody @Valid ClientCreateDto dto) {
-        return service.createClient(dto);
+        return service.create(dto);
     }
 
     @GetMapping
@@ -30,7 +28,7 @@ public class ClientController {
     }
 
     @GetMapping("{id}")
-    ResponseEntity<ClientDto> coffee(@PathVariable Long id) {
+    ResponseEntity<ClientDto> client(@PathVariable Long id) {
         return service.client(id).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
