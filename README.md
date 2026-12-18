@@ -20,6 +20,8 @@
 
 Nous sommes restés sur notre plan de base d'architecture en couche et sans changer de plan pour les fonctionnalités à implémenter.
 
+#### Le schéma UML se trouve à la racine : uml.drawio
+
 Les fonctionnalités implémentées sont : 
 * CRUD Client
 * CR + une partie de la déletion d'un Conseiller
