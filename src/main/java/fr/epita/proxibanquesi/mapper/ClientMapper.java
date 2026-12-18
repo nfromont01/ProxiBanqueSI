@@ -18,9 +18,7 @@ public interface ClientMapper {
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "deleted_at", ignore = true)
     @Mapping(target = "conseiller", ignore = true)
     void updateEntity(@MappingTarget Client entity, ClientUpdateDto dto);
-
-    @BeanMapping(ignoreByDefault = true)
-    void deleteEntity(@MappingTarget Client entity, Long id);
 }

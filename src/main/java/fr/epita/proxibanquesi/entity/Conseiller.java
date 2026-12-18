@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -21,6 +22,7 @@ public class Conseiller
     @OneToMany(
             mappedBy = "conseiller"
     )
+    @SQLRestriction("deleted_at IS NULL")
     private Set<Client> clients = new HashSet<>();
 
     public void addClient(Client entity) {

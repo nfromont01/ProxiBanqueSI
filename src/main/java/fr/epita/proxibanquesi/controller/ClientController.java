@@ -36,14 +36,16 @@ public class ClientController {
     }
 
     @PatchMapping("{id}")
-    public ResponseEntity<ClientDto> put(@PathVariable Long id, @RequestBody @Valid ClientUpdateDto dto) {
+    ResponseEntity<ClientDto> update(@PathVariable Long id, @RequestBody @Valid ClientUpdateDto dto) {
         return service.update(id, dto)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("{id}")
-    void delete(@PathVariable Long id) {
-        service.delete(id);
+    ResponseEntity<Void> delete(@PathVariable Long id) {
+        return service.delete(id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 }

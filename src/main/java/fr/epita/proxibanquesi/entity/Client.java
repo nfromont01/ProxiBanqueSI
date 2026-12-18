@@ -5,10 +5,12 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.SQLRestriction;
 
 import java.util.Date;
 
 @Entity
+@SQLRestriction("deleted_at IS NULL")
 @NoArgsConstructor
 @Getter
 @Setter
