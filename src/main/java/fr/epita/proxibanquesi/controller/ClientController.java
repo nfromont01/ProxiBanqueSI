@@ -7,6 +7,7 @@ import fr.epita.proxibanquesi.dto.client.ClientUpdateDto;
 import fr.epita.proxibanquesi.service.ClientService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,8 +29,18 @@ public class ClientController {
         return service.allClients();
     }
 
-    @PutMapping
-    Optional<ClientDto> update(@RequestBody @Valid ClientUpdateDto dto) { return service.updateClient(dto); }
+    @GetMapping("{id}")
+    ResponseEntity<ClientDto> coffee(@PathVariable Long id) {
+        return service.client(id).map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PatchMapping("{id}")
+    public ResponseEntity<ClientDto> put(@PathVariable Long id, @RequestBody @Valid ClientUpdateDto dto) {
+        return service.update(id, dto)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 
     @DeleteMapping
     void delete(@RequestBody @Valid ClientDeleteDto dto) { service.deleteClient(dto); }
