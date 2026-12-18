@@ -40,9 +40,7 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public Optional<ClientDto> delete(Long id, ClientDeleteDto dto) {
-        return Optional.empty();
-    }
+    public Optional<ClientDto> delete(Long id) { return Optional.empty(); }
 
     @Override
     public ClientDto createClient(ClientCreateDto dto) {
