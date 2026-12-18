@@ -1,4 +1,4 @@
 package fr.epita.proxibanquesi.repository;
 
-public interface AgenceRepository {
+public interface ClientRepository {
 }

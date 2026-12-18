@@ -1,4 +1,4 @@
 package fr.epita.proxibanquesi.service;
 
-public class AgenceServiceImpl {
+public class ClientServiceImpl {
 }

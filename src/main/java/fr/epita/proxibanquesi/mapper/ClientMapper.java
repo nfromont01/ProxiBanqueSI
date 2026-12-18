@@ -1,4 +1,4 @@
 package fr.epita.proxibanquesi.mapper;
 
-public interface AgenceMapper {
+public interface ClientMapper {
 }

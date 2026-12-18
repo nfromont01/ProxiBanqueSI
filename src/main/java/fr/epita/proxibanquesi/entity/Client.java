@@ -1,4 +1,4 @@
 package fr.epita.proxibanquesi.entity;
 
-public class Agence {
+public class Client {
 }
