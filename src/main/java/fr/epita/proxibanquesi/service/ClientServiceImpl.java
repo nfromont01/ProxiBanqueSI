@@ -46,6 +46,14 @@ public class ClientServiceImpl implements ClientService {
                         "Conseiller not found with id: " + dto.id_conseiller()
                 ));
 
+        if (conseiller.getClients().size() >= 10)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Un conseiller ne dois avoir que 10 clients max"
+            );
+        }
+
         Client entity = mapper.toEntity(dto);
         conseiller.addClient(entity);
         Client saved = repository.save(entity);
