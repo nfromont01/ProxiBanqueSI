@@ -42,6 +42,8 @@ public class ClientController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @DeleteMapping
-    void delete(@RequestBody @Valid ClientDeleteDto dto) { service.deleteClient(dto); }
+    @DeleteMapping("{id}")
+    void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
 }
