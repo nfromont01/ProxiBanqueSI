@@ -12,11 +12,15 @@ public interface ClientMapper {
     ClientDto toDto(Client client);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "conseiller", ignore = true)
     Client toEntity(ClientCreateDto dto);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "conseiller", ignore = true)
     void updateEntity(@MappingTarget Client entity, ClientUpdateDto dto);
 
+    @BeanMapping(ignoreByDefault = true)
+    @Mapping(target = "deleted_at", source = "deleted_at")
     void deleteEntity(@MappingTarget Client entity, ClientDeleteDto dto);
 }

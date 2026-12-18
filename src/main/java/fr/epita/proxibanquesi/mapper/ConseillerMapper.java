@@ -12,6 +12,7 @@ public interface ConseillerMapper
     ConseillerDto toDto(Conseiller coffee);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "clients", ignore = true)
     Conseiller toEntity(ConseillerCreateDto dto);
 
 }

@@ -6,6 +6,6 @@ import java.lang.reflect.Array;
 import java.util.List;
 
 public record ConseillerDto(
-    Long id
-    //List<ClientDto> clients
+    Long id,
+    List<ClientDto> clients
 ){}

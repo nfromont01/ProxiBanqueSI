@@ -1,8 +1,6 @@
 package fr.epita.proxibanquesi.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -32,6 +30,10 @@ public class Client {
     private String phone_number;
 
     private Date deleted_at;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_conseiller", nullable = false)
+    private Conseiller conseiller;
 
     public Client(String first_name, String last_name) {
         this.first_name = first_name;
