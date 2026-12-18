@@ -61,5 +61,4 @@ public class ConseillerServiceImpl implements ConseillerService
             return true;
         }).orElse(false);
     }
-
 }
