@@ -6,6 +6,7 @@ import fr.epita.proxibanquesi.dto.client.ClientUpdateDto;
 import fr.epita.proxibanquesi.service.ClientService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,6 +19,7 @@ public class ClientController {
     private final ClientService service;
 
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     ClientDto create(@RequestBody @Valid ClientCreateDto dto) {
         return service.create(dto);
     }

@@ -6,10 +6,10 @@ import fr.epita.proxibanquesi.dto.conseiller.ConseillerDto;
 import fr.epita.proxibanquesi.entity.Conseiller;
 import org.mapstruct.*;
 
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
+@Mapper(componentModel = "spring", uses = ClientMapper.class, unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface ConseillerMapper
 {
-    ConseillerDto toDto(Conseiller coffee);
+    ConseillerDto toDto(Conseiller conseiller);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "clients", ignore = true)

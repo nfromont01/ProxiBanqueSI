@@ -1,16 +1,17 @@
 package fr.epita.proxibanquesi.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 @NoArgsConstructor
-@Data
+@Getter
+@Setter
 public class Conseiller
 {
     @Id
@@ -22,11 +23,13 @@ public class Conseiller
     )
     private Set<Client> clients = new HashSet<>();
 
-
-    // update from inverse end
     public void addClient(Client entity) {
         clients.add(entity);
-        //entity.getConseiller().add(this);
+        entity.setConseiller(this);
+    }
+
+    public void removeClient(Client entity) {
+        clients.remove(entity);
+        entity.setConseiller(null);
     }
 }
-

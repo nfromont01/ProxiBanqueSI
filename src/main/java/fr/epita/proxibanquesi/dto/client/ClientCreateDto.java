@@ -1,8 +1,7 @@
 package fr.epita.proxibanquesi.dto.client;
 
 import jakarta.validation.constraints.NotBlank;
-
-import java.util.Date;
+import jakarta.validation.constraints.NotNull;
 
 public record ClientCreateDto(
         @NotBlank(message = "First name should not be empty")
@@ -13,6 +12,6 @@ public record ClientCreateDto(
         String postcode,
         String city,
         String phone_number,
-        Date deleted_at,
+        @NotNull(message = "Conseiller ID should not be null")
         Long id_conseiller
 ) {}

@@ -8,9 +8,11 @@ import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface ClientMapper {
+    @Mapping(target = "id_conseiller", source = "conseiller.id")
     ClientDto toDto(Client client);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "deleted_at", ignore = true)
     @Mapping(target = "conseiller", ignore = true)
     Client toEntity(ClientCreateDto dto);
 

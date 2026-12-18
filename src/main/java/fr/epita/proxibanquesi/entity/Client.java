@@ -2,14 +2,16 @@ package fr.epita.proxibanquesi.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.Date;
 
 @Entity
 @NoArgsConstructor
-@Data
+@Getter
+@Setter
 public class Client {
     @Id
     @GeneratedValue
