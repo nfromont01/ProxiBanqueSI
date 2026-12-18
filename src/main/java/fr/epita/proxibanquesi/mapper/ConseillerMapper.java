@@ -1,4 +1,17 @@
 package fr.epita.proxibanquesi.mapper;
 
-public interface ConseillerMapper {
+
+import fr.epita.proxibanquesi.dto.conseiller.ConseillerCreateDto;
+import fr.epita.proxibanquesi.dto.conseiller.ConseillerDto;
+import fr.epita.proxibanquesi.entity.Conseiller;
+import org.mapstruct.*;
+
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)
+public interface ConseillerMapper
+{
+    ConseillerDto toDto(Conseiller coffee);
+
+    @Mapping(target = "id", ignore = true)
+    Conseiller toEntity(ConseillerCreateDto dto);
+
 }
